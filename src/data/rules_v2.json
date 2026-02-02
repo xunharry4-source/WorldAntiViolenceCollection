@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "version": "2.1.0",
+    "status": "stable",
+    "release_date": "2026-02-02",
+    "scope": [
+      "CN",
+      "US",
+      "UK"
+    ],
+    "notes": "Sample rules for MVP"
+  },
+  "rules": [
+    {
+      "id": "CN_TP_VAGUE_PARTIAL",
+      "version": "2.1",
+      "scope": {
+        "countries": [
+          "CN"
+        ],
+        "creditor_types": [
+          "THIRD_PARTY"
+        ],
+        "collection_methods": [
+          "PHONE",
+          "IM",
+          "SMS"
+        ],
+        "repayment_ability": [
+          "NONE",
+          "LIMITED",
+          "PARTIAL"
+        ],
+        "debt_amount": [
+          "SMALL",
+          "MEDIUM",
+          "LARGE"
+        ]
+      },
+      "priority": 95,
+      "risk_level": "high",
+      "decision": {
+        "core_strategy": "VERIFY_AND_DELAY",
+        "tone": "CALM",
+        "complaint_recommended": false
+      },
+      "solution_hint": "VERIFY_AND_DELAY",
+      "recommended": [
+        "先核验对方身份、授权关系与债权信息",
+        "要求提供书面方案（金额、条件、后续处理方式）",
+        "在方案不明确前避免付款或承诺"
+      ],
+      "do_not": [
+        "根据口头承诺付款",
+        "提供验证码/身份证照片等敏感信息",
+        "向个人账户转账"
+      ],
+      "scripts_pack": [
+        {
+          "scene": "要求明确",
+          "text": "在方案未明确金额、条件和后续处理方式前，我暂不便处理，请提供书面说明。"
+        }
+      ],
+      "explain": {
+        "risk_focus": [
+          "第三方催收通常不具备最终处置权",
+          "模糊方案难以改变催收状态"
+        ],
+        "avoid_reason": [
+          {
+            "action": "先还一部分",
+            "reason": "在方案不清楚前付款，往往无法解决问题且可能增加后续压力"
+          }
+        ],
+        "strategy_reason": [
+          {
+            "action": "要求书面方案",
+            "reason": "有助于明确责任与后续流程，并降低沟通风险"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CN_BANK_PHONE_LIMITED",
+      "version": "2.1",
+      "scope": {
+        "countries": [
+          "CN"
+        ],
+        "creditor_types": [
+          "BANK"
+        ],
+        "collection_methods": [
+          "PHONE",
+          "SMS"
+        ],
+        "repayment_ability": [
+          "NONE",
+          "LIMITED",
+          "PARTIAL"
+        ],
+        "debt_amount": [
+          "SMALL",
+          "MEDIUM",
+          "LARGE"
+        ]
+      },
+      "priority": 85,
+      "risk_level": "medium",
+      "decision": {
+        "core_strategy": "REQUEST_CLARIFICATION",
+        "tone": "CALM",
+        "complaint_recommended": false
+      },
+      "solution_hint": "REQUEST_CLARIFICATION",
+      "recommended": [
+        "优先通过银行官方渠道沟通并请求书面方案",
+        "说明当前情况与可承受范围，争取协商窗口",
+        "保留沟通记录"
+      ],
+      "do_not": [
+        "在电话中承诺超出能力的还款计划",
+        "在方案不明确前付款"
+      ],
+      "scripts_pack": [
+        {
+          "scene": "官方渠道",
+          "text": "我希望通过官方渠道核实债权与协商方案，请提供书面信息。"
+        }
+      ],
+      "complaint_policy": {
+        "allowed": false,
+        "reason": "对银行/持牌机构，过早投诉可能缩小协商空间"
+      },
+      "explain": {
+        "risk_focus": [
+          "电话沟通易被施压且不利于留存细节",
+          "协商成功通常需要书面确认"
+        ],
+        "avoid_reason": [
+          {
+            "action": "立即投诉监管",
+            "reason": "在未核验与协商前，投诉不一定带来改善，且可能影响协商窗口"
+          }
+        ],
+        "strategy_reason": [
+          {
+            "action": "书面协商",
+            "reason": "更利于明确条款并减少误解"
+          }
+        ]
+      }
+    },
+    {
+      "id": "US_TP_PHONE_HARASS",
+      "version": "2.1",
+      "scope": {
+        "countries": [
+          "US"
+        ],
+        "creditor_types": [
+          "THIRD_PARTY"
+        ],
+        "collection_methods": [
+          "PHONE",
+          "EMAIL"
+        ],
+        "repayment_ability": [
+          "NONE",
+          "LIMITED",
+          "PARTIAL"
+        ],
+        "debt_amount": [
+          "SMALL",
+          "MEDIUM",
+          "LARGE"
+        ]
+      },
+      "priority": 90,
+      "risk_level": "high",
+      "decision": {
+        "core_strategy": "ASSERT_RIGHTS",
+        "tone": "CALM",
+        "complaint_recommended": true
+      },
+      "solution_hint": "EVIDENCE_AND_ESCALATE",
+      "recommended": [
+        "Request written verification of the debt",
+        "Keep records of calls/emails",
+        "If harassment continues, consider formal complaint paths"
+      ],
+      "do_not": [
+        "Do not share SSN or one-time codes",
+        "Do not agree to payment without verification"
+      ],
+      "scripts_pack": [
+        {
+          "scene": "Debt validation",
+          "text": "Please provide written verification of the debt and your authority to collect."
+        }
+      ],
+      "explain": {
+        "risk_focus": [
+          "High-frequency contact may be problematic",
+          "Written verification reduces misinformation risk"
+        ],
+        "strategy_reason": [
+          {
+            "action": "request written verification",
+            "reason": "helps confirm legitimacy and sets a clear record"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UK_LENDER_FORBEARANCE",
+      "version": "2.1",
+      "scope": {
+        "countries": [
+          "UK"
+        ],
+        "creditor_types": [
+          "BANK",
+          "LICENSED_LENDER"
+        ],
+        "collection_methods": [
+          "PHONE",
+          "EMAIL",
+          "LETTER"
+        ],
+        "repayment_ability": [
+          "NONE",
+          "LIMITED",
+          "PARTIAL"
+        ],
+        "debt_amount": [
+          "SMALL",
+          "MEDIUM",
+          "LARGE"
+        ]
+      },
+      "priority": 88,
+      "risk_level": "medium",
+      "decision": {
+        "core_strategy": "FORBEARANCE",
+        "tone": "CALM",
+        "complaint_recommended": false
+      },
+      "solution_hint": "REQUEST_CLARIFICATION",
+      "recommended": [
+        "Ask for written details and a forbearance assessment",
+        "Keep communications factual and documented",
+        "Avoid promises you cannot keep"
+      ],
+      "do_not": [
+        "Do not respond to misleading threats",
+        "Do not make commitments without a written plan"
+      ],
+      "scripts_pack": [
+        {
+          "scene": "Forbearance request",
+          "text": "I request written confirmation of the debt and a fair forbearance assessment based on my situation."
+        }
+      ],
+      "explain": {
+        "risk_focus": [
+          "Written communication helps reduce misunderstanding",
+          "A structured assessment can support a sustainable plan"
+        ]
+      }
+    }
+  ]
+}

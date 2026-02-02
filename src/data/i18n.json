@@ -1,0 +1,18 @@
+{
+  "zh": {
+    "app_name": "DebtShield MVP",
+    "home_title": "对方给的“处理方案”，真的靠谱吗？",
+    "home_subtitle": "用 1 分钟判断模糊方案的可信度，再决定下一步该怎么沟通。",
+    "cta_quick": "1 分钟判断方案",
+    "cta_analyze": "生成针对性方案",
+    "disclaimer": "本工具为信息性判断与沟通辅助工具，不提供法律意见，也不鼓励逃避债务或对抗任何机构。"
+  },
+  "en": {
+    "app_name": "DebtShield MVP",
+    "home_title": "Is their “solution” actually reliable?",
+    "home_subtitle": "A 1‑minute check for vague proposals, then get a safer communication plan.",
+    "cta_quick": "1‑minute check",
+    "cta_analyze": "Get a tailored plan",
+    "disclaimer": "This tool provides general information and communication guidance only and is not legal advice."
+  }
+}
